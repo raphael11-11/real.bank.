@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo Bank App</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f4f7;
+}
+
+/* HEADER */
+.header {
+    background: #c40000;
+    color: gold;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* ACCOUNT SECTION */
+.account {
+    background: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.account h2 {
+    margin: 5px;
+    color: #555;
+}
+
+.account small {
+    color: #999;
+}
+
+/* ACTION BUTTONS */
+.actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    padding: 15px;
+    background: white;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+
+.actions div {
+    font-size: 12px;
+    color: #333;
+}
+
+.actions span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+/* BALANCE */
+.balance {
+    background: white;
+    padding: 15px;
+    margin-top: 10px;
+}
+
+.balance h3 {
+    margin: 0;
+    color: #666;
+}
+
+.balance .amount {
+    font-size: 22px;
+    font-weight: bold;
+    color: #000;
+}
+
+/* TRANSACTIONS */
+.transactions {
+    margin-top: 10px;
+    background: white;
+}
+
+.tab {
+    display: flex;
+}
+
+.tab div {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    background: #333;
+    color: white;
+}
+
+.tab .active {
+    background: gold;
+    color: black;
+}
+
+.transaction-item {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.transaction-item span {
+    float: right;
+    color: green;
+    font-weight: bold;
+}
+
+/* FLOAT BUTTON */
+.floating {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0aa;
+    color: white;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="header">DEMO BANK</div>
+
+<div class="account">
+    <h2>John Raphael Checking</h2>
+    <small>•••• 0353</small>
+</div>
+
+<div class="actions">
+    <div><span>💳</span>Pay Bills</div>
+    <div><span>🏦</span>Deposit</div>
+    <div><span>🔁</span>Transfer</div>
+    <div><span>💸</span>Send</div>
+</div>
+
+<div class="balance">
+    <h3>Available balance</h3>
+    <div class="amount" id="balance">$4,020.51</div>
+</div>
+
+<div class="transactions">
+
+    <div class="tab">
+        <div class="active">All Transactions</div>
+        <div>Deposits</div>
+    </div>
+
+    <div class="transaction-item">
+        ATM Deposit
+        <span>+$500</span>
+    </div>
+
+    <div class="transaction-item">
+        Transfer to Savings
+        <span>-$200</span>
+    </div>
+
+    <div class="transaction-item">
+        Online Payment
+        <span>-$120</span>
+    </div>
+
+</div>
+
+<div class="floating">+</div>
+
+<script>
+// Simple demo interaction
+document.querySelector(".floating").onclick = function() {
+    let newAmount = Math.floor(Math.random() * 500) + 50;
+    let balance = document.getElementById("balance");
+
+    let current = parseFloat(balance.innerText.replace("$","").replace(",",""));
+    let updated = current + newAmount;
+
+    balance.innerText = "$" + updated.toLocaleString();
+
+    alert("Demo deposit of $" + newAmount + " added!");
+};
+</script>
+
+</body>
+</html>
